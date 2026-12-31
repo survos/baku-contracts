@@ -1,0 +1,35 @@
+{
+    "name": "survos/baku-contracts",
+    "type": "library",
+    "description": "Framework-free DTOs for Baku's session protocol: scene deltas, objects, cameras, mesh buffers, playback packs, sessions, render results and errors.",
+    "license": "MIT",
+    "keywords": [
+        "baku",
+        "blender",
+        "contracts",
+        "dto"
+    ],
+    "autoload": {
+        "psr-4": {
+            "Survos\\BakuContracts\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Survos\\BakuContracts\\Tests\\": "tests/"
+        }
+    },
+    "require": {
+        "php": "^8.4"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^12.0 || ^13.0",
+        "symfony/validator": "^7.4 || ^8.0"
+    },
+    "suggest": {
+        "survos/baku": "The PHP client that produces these objects",
+        "symfony/validator": "Checks the #[Assert] constraints on the request DTOs (ranges, presets, absolute paths)"
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
