@@ -10,6 +10,7 @@ use Survos\BakuContracts\Mesh;
 use Survos\BakuContracts\PlaybackPack;
 use Survos\BakuContracts\Request\PlaybackPackRequest;
 use Survos\BakuContracts\Request\PreviewRequest;
+use Survos\BakuContracts\Request\ProgramRunRequest;
 use Survos\BakuContracts\Request\RenderFrameRequest;
 use Survos\BakuContracts\Request\WatchRequest;
 use Survos\BakuContracts\SceneDelta;
@@ -76,6 +77,19 @@ final class ContractsTest extends TestCase
         self::assertCount(0, $v->validate(new PlaybackPackRequest(1, 4096)));
         $bad = $v->validate(new RenderFrameRequest(path: 'stills/a.png', preset: 'fancy', width: 2));
         self::assertCount(3, $bad);
+    }
+
+    public function testProgramRunRequest(): void
+    {
+        $r = (new ProgramRunRequest(path: '/w/tumble.blood', includeQa: false))->withArgs(['x' => 1.5, 'loop' => false]);
+        self::assertSame('program.run', Hydrator::command($r));
+        self::assertSame(['path' => '/w/tumble.blood', 'args' => ['x=1.5', 'loop=false'], 'include_qa' => false], Hydrator::toWire($r));
+
+        $v = Validation::createValidatorBuilder()->enableAttributeMapping()->getValidator();
+        self::assertCount(0, $v->validate($r));
+        self::assertCount(1, $v->validate(new ProgramRunRequest()));
+        self::assertCount(1, $v->validate(new ProgramRunRequest(code: 'a', plugin: '/c/p.dylib')));
+        self::assertCount(4, $v->validate(new ProgramRunRequest(code: 'a', args: ['=x'], render: 'out.png', size: '1280', views: 'spin')));
     }
 
     public function testSessionIds(): void

@@ -10,8 +10,9 @@ client.
 | `SceneDelta`, `SceneObject`, `Camera`, `OutlinerEntry`, `MeshRef` | `baku.scene-delta/1` (snapshot and deltas) |
 | `Mesh` | the raw mesh buffer that follows a watch frame (`Mesh::decode()`) |
 | `PlaybackPack`, `Track`, `Armature` | `baku.playback-pack/1` header, plus `transform()` to read the binary |
-| `SessionEntry`, `RenderResult`, `ErrorBody` | `session.list` rows, `render.frame` results, command errors |
-| `Request\WatchRequest`, `SetFrameRequest`, `PreviewRequest`, `PlaybackPackRequest`, `RenderFrameRequest` | command parameters, each naming its command with `#[Command]` |
+| `Inventory\Inventory` with `Datablock`, `Library`, `Image`, `Collection`, `ObjectEntry`, `SceneEntry`, `Provenance`, `IdCode` | what a Blender project holds, read from a .blend by survos/blend or from a session by survos/baku, plus where the file came from |
+| `SessionEntry`, `RenderResult`, `ProgramResult`, `ErrorBody` | `session.list` rows, `render.frame` and `program.run` results, command errors |
+| `Request\WatchRequest`, `SetFrameRequest`, `PreviewRequest`, `PlaybackPackRequest`, `RenderFrameRequest`, `ProgramRunRequest` | command parameters, each naming its command with `#[Command]` |
 | `SessionId` | session names: 1–64 of `[A-Za-z0-9._-]` |
 
 ## Attributes
